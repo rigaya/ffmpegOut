@@ -170,14 +170,14 @@ jobs:
 
       - name: Download ffmpeg
         run: |
-          curl -o ffmpeg.7z -L https://github.com/rigaya/ffmpegOut/releases/download/2.07/ffmpeg_20260822.7z
+          curl -o ffmpeg.7z -L https://github.com/rigaya/ffmpeg_dlls_for_hwenc/releases/download/20261124/ffmpeg_exe_20261124.7z
 
       - name: Create AviUtl archive
         if: matrix.platform == 'Win32'
         run: |
           mkdir ffmpegOut_release
           7z x -offmpegOut_release\ auo_setup.zip
-          7z x -offmpegOut_release\exe_files ffmpeg.7z
+          7z x -offmpegOut_release\exe_files ffmpeg.7z ffmpeg.exe
           copy /y .\Release\${{ matrix.platform }}\ffmpegOut.auo ffmpegOut_release\plugins\
           copy /y .\ffmpegOut\ffmpegOut.ini ffmpegOut_release\plugins\
           copy /y .\ffmpegOut\ffmpegOut.en.ini ffmpegOut_release\plugins\
@@ -194,7 +194,7 @@ jobs:
         run: |
           mkdir Aviutl_ffmpegOut_release
           7z x -oAviutl_ffmpegOut_release\ auo_setup.zip
-          7z x -oAviutl_ffmpegOut_release\Plugin\exe_files ffmpeg.7z
+          7z x -oAviutl_ffmpegOut_release\Plugin\exe_files ffmpeg.7z ffmpeg.exe
           copy /y .\Release\${{ matrix.platform }}\ffmpegOut.auo2 Aviutl_ffmpegOut_release\Plugin\
           copy /y ffmpegOut\ffmpegOut.ini Aviutl_ffmpegOut_release\Plugin\
           copy /y ffmpegOut\ffmpegOut.en.ini Aviutl_ffmpegOut_release\Plugin\
